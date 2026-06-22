@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Payroll Process Completed Successfully</h2>
+
+
+<div class="activity">
+
+    <h3>Payroll Summary</h3>
+
+    <p>
+
+        <strong>Employee Name :</strong>
+
+        {{ name }}
+
+    </p>
+
+
+    <p>
+
+        <strong>Final Salary :</strong>
+
+        ₹{{ final_salary }}
+
+    </p>
+
+
+    <p>
+
+        Invoice Generated Successfully
+
+    </p>
+
+
+    <p>
+
+        Email Workflow Triggered Successfully
+
+    </p>
+
+</div>
+
+
+<br>
+
+
+<a href="/">
+
+    <button>
+
+        Back To Dashboard
+
+    </button>
+
+</a>
+
+{% endblock %}

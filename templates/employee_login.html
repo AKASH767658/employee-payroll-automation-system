@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <title>Employee Check In</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static',
+    filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <div class="main-content">
+
+        <h2>Employee Attendance Portal</h2>
+
+        <form action="/employee_checkin" method="POST">
+
+            <input
+            type="number"
+            name="emp_id"
+            placeholder="Enter Employee ID"
+            required>
+
+
+            <button type="submit">
+
+                Check In
+
+            </button>
+
+        </form>
+
+
+        <div class="activity">
+
+            <h3>Attendance Process</h3>
+
+            <p>Employee enters employee ID.</p>
+
+            <p>System verifies employee details.</p>
+
+            <p>Attendance stored automatically.</p>
+
+            <p>Duplicate attendance same day is blocked.</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

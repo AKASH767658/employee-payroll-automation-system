@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Add New Employee</h2>
+
+<form action="/save_employee" method="POST" autocomplete="off">
+
+    <input
+    type="number"
+    name="emp_id"
+    placeholder="Employee ID"
+    autocomplete="off"
+    required>
+
+
+    <input
+    type="text"
+    name="name"
+    placeholder="Employee Name"
+    autocomplete="off"
+    required>
+
+
+    <!-- Department Dropdown -->
+
+    <select name="department" required>
+
+        <option value="">Select Department</option>
+
+        <option value="IT">IT</option>
+
+        <option value="HR">HR</option>
+
+        <option value="SALES">SALES</option>
+
+    </select>
+
+
+    <input
+    type="number"
+    name="salary"
+    placeholder="Salary"
+    autocomplete="off"
+    required>
+
+
+    <input
+    type="email"
+    name="email"
+    placeholder="Employee Email"
+    autocomplete="off"
+    required>
+
+
+    <button type="submit">
+
+        Save Employee
+
+    </button>
+
+</form>
+
+
+<div class="activity">
+
+    <h3>Employee Registration Process</h3>
+
+    <p>Admin adds employee basic details.</p>
+
+    <p>Employee will mark attendance daily using Check In.</p>
+
+    <p>System counts attendance automatically.</p>
+
+    <p>Salary bonus is calculated automatically during payroll.</p>
+
+    <p>No manual working days entry required.</p>
+
+</div>
+
+{% endblock %}

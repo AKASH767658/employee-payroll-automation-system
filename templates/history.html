@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Payroll History</h2>
+
+
+<!-- Department Filter -->
+
+<form action="/history" method="GET">
+
+    <select name="department">
+
+        <option value="">All Departments</option>
+
+        <option value="IT">IT</option>
+
+        <option value="HR">HR</option>
+
+        <option value="SALES">SALES</option>
+
+    </select>
+
+
+    <button type="submit">
+
+        Filter
+
+    </button>
+
+</form>
+
+<br>
+
+
+<table>
+
+    <tr>
+
+        <th>Record ID</th>
+
+        <th>Employee ID</th>
+
+        <th>Employee Name</th>
+
+        <th>Final Salary</th>
+
+        <th>Month</th>
+
+    </tr>
+
+
+    {% for row in history %}
+
+    <tr>
+
+        <td>{{ row[0] }}</td>
+
+        <td>{{ row[1] }}</td>
+
+        <td>{{ row[2] }}</td>
+
+        <td>₹{{ row[3] }}</td>
+
+        <td>{{ row[4] }}</td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+
+<div class="activity">
+
+    <h3>Payroll Tracking</h3>
+
+    <p>Filter payroll records department wise.</p>
+
+    <p>Useful for salary tracking and audit process.</p>
+
+</div>
+
+{% endblock %}

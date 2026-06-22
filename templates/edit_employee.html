@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Edit Employee</h2>
+
+<form action="/update_employee" method="POST">
+
+    <input
+           type="number"
+           name="emp_id"
+           value="{{ employee[0] }}"
+           readonly>
+
+
+    <input
+           type="text"
+           name="name"
+           value="{{ employee[1] }}"
+           required>
+
+
+    <!-- Department Dropdown -->
+
+    <select name="department" required>
+
+        <option value="IT"
+        {% if employee[2] == "IT" %} selected {% endif %}>
+        IT
+        </option>
+
+
+        <option value="HR"
+        {% if employee[2] == "HR" %} selected {% endif %}>
+        HR
+        </option>
+
+
+        <option value="SALES"
+        {% if employee[2] == "SALES" %} selected {% endif %}>
+        SALES
+        </option>
+
+    </select>
+
+
+    <input
+           type="number"
+           name="salary"
+           value="{{ employee[3] }}"
+           required>
+
+
+    <input
+           type="email"
+           name="email"
+           value="{{ employee[4] }}"
+           required>
+
+
+    <button type="submit">
+
+        Update Employee
+
+    </button>
+
+</form>
+
+
+<div class="activity">
+
+    <h3>Employee Update Process</h3>
+
+    <p>Admin can update employee details.</p>
+
+    <p>Attendance is tracked separately using daily check in.</p>
+
+    <p>Working days are calculated automatically.</p>
+
+    <p>Bonus is calculated automatically during payroll processing.</p>
+
+</div>
+
+{% endblock %}

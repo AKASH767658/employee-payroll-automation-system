@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Employee Payroll Dashboard</h1>
+
+<div class="cards">
+
+    <div class="card blue">
+
+        <h3>Total Employees</h3>
+
+        <p>{{ total_employees }}</p>
+
+    </div>
+
+
+    <div class="card green">
+
+        <h3>Payroll Generated</h3>
+
+        <p>{{ payroll_generated }}</p>
+
+    </div>
+
+
+    <div class="card red">
+
+        <h3>Pending Payroll</h3>
+
+        <p>{{ pending_payroll }}</p>
+
+    </div>
+
+
+    <div class="card purple">
+
+        <h3>Total Salary Processed</h3>
+
+        <p>₹{{ total_salary }}</p>
+
+    </div>
+
+
+    <div class="card orange">
+
+        <h3>Highest Salary Employee</h3>
+
+        <p>{{ highest_employee }}</p>
+
+    </div>
+
+
+    <div class="card teal">
+
+        <h3>Department Wise Employees</h3>
+
+        {% for dept in department_data %}
+
+            <p>{{ dept[0] }} : {{ dept[1] }}</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

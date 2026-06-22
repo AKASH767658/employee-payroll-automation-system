@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <title>Payroll Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static',
+    filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <!-- LEFT SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>Payroll Admin</h2>
+
+        <ul>
+
+            <li>
+                <a href="/">Dashboard</a>
+            </li>
+
+            <li>
+                <a href="/add_employee">Add Employee</a>
+            </li>
+
+            <li>
+                <a href="/upload_excel">Bulk Import Excel</a>
+            </li>
+
+            <li>
+                <a href="/generate">Generate Payroll</a>
+            </li>
+
+            <li>
+                <a href="/employees">View Employees</a>
+            </li>
+
+            <li>
+                <a href="/history">Payroll History</a>
+            </li>
+
+            <li>
+                <a href="/monthly_payroll">Run Monthly Payroll</a>
+            </li>
+
+        </ul>
+
+    </div>
+
+
+    <!-- RIGHT SIDE CONTENT -->
+
+    <div class="main-content">
+
+        {% block content %}
+
+        {% endblock %}
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

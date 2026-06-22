@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Bulk Import Employees from Excel</h2>
+
+<form
+action="/import_excel"
+method="POST"
+enctype="multipart/form-data">
+
+    <input
+    type="file"
+    name="file"
+    required>
+
+    <br><br>
+
+    <button type="submit">
+
+        Upload Excel
+
+    </button>
+
+</form>
+
+
+<div class="activity">
+
+    <h3>Instructions</h3>
+
+    <p>Upload employee Excel file.</p>
+
+    <p>All employee records will be stored automatically.</p>
+
+    <p>Supported format : .xlsx</p>
+
+</div>
+
+{% endblock %}

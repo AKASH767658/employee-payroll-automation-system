@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Employee Management</h2>
+
+
+<form action="/employees" method="GET">
+
+    <input
+    type="text"
+    name="search"
+    placeholder="Search by Name or Employee ID">
+
+    <button type="submit">
+
+        Search
+
+    </button>
+
+</form>
+
+<br>
+
+
+<table>
+
+    <tr>
+
+        <th>Employee ID</th>
+
+        <th>Name</th>
+
+        <th>Department</th>
+
+        <th>Salary</th>
+
+        <th>Working Days</th>
+
+        <th>Email</th>
+
+        <th>Actions</th>
+
+    </tr>
+
+
+    {% for employee in employees %}
+
+    <tr>
+
+        <td>{{ employee[0] }}</td>
+
+        <td>{{ employee[1] }}</td>
+
+        <td>{{ employee[2] }}</td>
+
+        <td>₹{{ employee[3] }}</td>
+
+        <td>{{ employee[4] }}</td>
+
+        <td>{{ employee[5] }}</td>
+
+        <td>
+
+            <a href="/edit/{{ employee[0] }}">
+
+                <button>Edit</button>
+
+            </a>
+
+
+            <a href="/delete/{{ employee[0] }}">
+
+                <button>Delete</button>
+
+            </a>
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

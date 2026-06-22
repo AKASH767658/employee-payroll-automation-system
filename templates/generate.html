@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Generate Employee Payroll</h2>
+
+<form action="/process" method="POST">
+
+    <select name="employee_id" required>
+
+        <option value="">Select Employee</option>
+
+        {% for employee in employees %}
+
+        <option value="{{ employee[0] }}">
+
+            {{ employee[0] }} - {{ employee[1] }}
+
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+
+    <button type="submit">
+
+        Generate Invoice
+
+    </button>
+
+</form>
+
+
+<div class="activity">
+
+    <h3>Payroll Process</h3>
+
+    <p>Select Employee from Database.</p>
+
+    <p>System fetches employee details automatically.</p>
+
+    <p>Salary calculated automatically.</p>
+
+    <p>Invoice PDF generated automatically.</p>
+
+    <p>Email workflow triggered automatically.</p>
+
+</div>
+
+{% endblock %}
