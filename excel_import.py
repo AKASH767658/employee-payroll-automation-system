@@ -54,3 +54,5 @@ def import_excel(file_path):
     )
 
     return True
+if __name__ == "__main__":
+    import_excel("uploads/employees_50_rows.xlsx")

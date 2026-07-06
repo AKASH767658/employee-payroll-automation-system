@@ -782,5 +782,19 @@ def monthly_payroll():
         "monthly_payroll.html"
     )
 
+
+@app.route("/test_db")
+def test_db():
+
+    conn = sqlite3.connect("employees.db")
+    cursor = conn.cursor()
+
+    cursor.execute("SELECT * FROM attendance")
+    data = cursor.fetchall()
+
+    conn.close()
+
+    return str(data)
+
 if __name__ == "__main__":
     app.run(debug=True, port=5001)
